@@ -153,11 +153,13 @@
           <div class="form-group">
             <label for="course">Course</label>
             <select id="course" name="course" style="width:100%; border:1px solid var(--steel-300); border-radius:3px; padding:12px 14px; font-family:var(--font-body); font-size:1rem; background:#fff; color:var(--ink);">
+              <option value="D1 minibus training" selected>D1 minibus training</option>
               <option value="Counterbalance forklift (B1)">Counterbalance forklift (B1)</option>
               <option value="Rough terrain telehandler (J3)">Rough terrain telehandler (J3)</option>
               <option value="LGV/PCV practical training (driving schools)">LGV or PCV practical training (driving schools)</option>
-              <option value="D1 minibus training">D1 minibus training</option>
               <option value="C1 training (ambulance / individual)">C1 training (ambulance or individual)</option>
+              <option value="Minibus driver assessments (organisations)">Minibus driver assessments (organisations)</option>
+              <option value="Yard reversing assessment and coaching">Yard reversing assessment and coaching (transport managers)</option>
               <option value="Water safety cover">Water safety cover (events)</option>
               <option value="Not sure yet">Not sure yet</option>
             </select>
@@ -221,6 +223,15 @@
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Pre-select the course when the visitor arrives from a training page, e.g. contact.html?course=yard
+  (function () {
+    var map = { forklift: 'Counterbalance forklift (B1)', telehandler: 'Rough terrain telehandler (J3)', lgv: 'LGV/PCV practical training (driving schools)', d1: 'D1 minibus training', c1: 'C1 training (ambulance / individual)', assessment: 'Minibus driver assessments (organisations)', yard: 'Yard reversing assessment and coaching', water: 'Water safety cover' };
+    var key = '';
+    try { key = (new URLSearchParams(location.search).get('course') || '').toLowerCase(); } catch (e) {}
+    var sel = document.getElementById('course');
+    if (map[key] && sel) sel.value = map[key];
+  })();
 
   const pageLoaded = Date.now();
   document.getElementById('contactForm').addEventListener('submit', function (e) {
