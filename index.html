@@ -104,7 +104,7 @@
       "name": "Do I need to provide the vehicle or equipment?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "For forklift and telehandler training, yes: training runs on your own equipment at your own site. LGV and PCV training days use the driving school's vehicle. For C1, the vehicle needs to meet DVSA's test rules and be insured for a learner driver, so bring your own or one arranged through your employer or a driving school. I can't supply or hire vehicles. For D1, tell me what you have and I'll explain the options."
+        "text": "For forklift and telehandler training, yes: training runs on your own equipment at your own site. Training days for driving schools use the school's vehicle. For C1, the vehicle needs to meet DVSA's test rules and be insured for a learner driver, so bring your own or one arranged through your employer or a driving school. I can't supply or hire vehicles. For D1, using your own minibus can save you money, so tell me what you have and I'll explain the options."
       }
     },
     {
@@ -161,6 +161,15 @@
   gtag('config', 'AW-18394247641');
 </script>
 <script src="assets/cookie-consent.js" defer></script>
+<style>
+  .phone-photo { display: none; }
+  @media (max-width: 900px) {
+    .phone-photo { display: block; margin: 0; }
+    .phone-photo img { display: block; width: 100%; height: auto; }
+    .phone-photo figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--steel-300); }
+    #minibus .wide-photo { display: none; }
+  }
+</style>
 </head>
 <body>
 
@@ -193,7 +202,7 @@
 
   <section class="masthead">
     <div class="masthead-art">
-      <picture><source srcset="assets/hero-banner.webp" type="image/webp"><img class="masthead-base" src="assets/hero-banner.jpg" alt="AVDT — MHE &amp; LGV Training. Logistics training specialists. Get certified, enroll now." width="1250" height="398" fetchpriority="high"></picture>
+      <picture><source srcset="assets/hero-banner-minibus.webp" type="image/webp"><img class="masthead-base" src="assets/hero-banner-minibus.jpg" alt="AVDT — Minibus, MHE and LGV Training. Logistics training specialists. Get certified, enroll now." width="1250" height="398" fetchpriority="high"></picture>
       <div class="masthead-glow" aria-hidden="true"></div>
       <div class="masthead-rays" aria-hidden="true"></div>
       <div class="masthead-rays masthead-rays--slow" aria-hidden="true"></div>
@@ -204,14 +213,21 @@
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <h1>Driver and operator training across Devon and Cornwall</h1>
-        <p class="hero-lede">On-site forklift and telehandler training at your premises, lorry and bus (LGV and PCV) driver training, C1 for ambulance crews and D1 minibus training, all from one instructor: Stuart Abbott, a former DVSA examiner.</p>
+        <h1>Minibus, LGV and forklift training across Devon and Cornwall</h1>
+        <p class="hero-lede">D1 minibus driver training, where using your own minibus can save you money, plus on-site forklift and telehandler training, lorry and bus training and C1 for ambulance crews. All from one instructor: Stuart Abbott, a former DVSA examiner.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#services">See what I offer</a>
           <a class="btn btn-outline" href="tel:07807395913">Call 07807 395913</a>
           <a class="btn btn-outline" href="https://wa.me/447807395913?text=Hi%20Stuart%2C%20I%27d%20like%20to%20book%20training" target="_blank" rel="noopener">WhatsApp</a>
         </div>
       </div>
+      <figure class="phone-photo">
+        <picture>
+          <source srcset="assets/photos/d1-pass-plymouth-2026-11.webp" type="image/webp">
+          <img src="assets/photos/d1-pass-plymouth-2026-11.jpg" alt="Scott and James holding their D1 practical driving test pass certificates in front of a silver minibus" width="1200" height="900">
+        </picture>
+        <figcaption>Scott and James from Argyle Community Trust passed their D1 minibus test in Plymouth, November 2026. Trained with Hughes Driver Training.</figcaption>
+      </figure>
       <div class="hero-video-frame">
         <video id="heroVideo" poster="assets/video-poster.webp" muted loop playsinline preload="none" width="1280" height="720" data-src="assets/avdt-training-video.mp4"></video>
         <button class="video-toggle" id="videoToggle" type="button" aria-pressed="true">
@@ -222,6 +238,26 @@
   </section>
 
   <div class="hazard-stripe" role="presentation"></div>
+
+  <section class="section section-tight" id="minibus" aria-labelledby="minibus-heading">
+    <div class="container about-grid">
+      <figure class="wide-photo" style="margin:0;">
+        <picture>
+          <source srcset="assets/photos/d1-pass-plymouth-2026-11.webp" type="image/webp">
+          <img src="assets/photos/d1-pass-plymouth-2026-11.jpg" alt="Scott and James holding their D1 practical driving test pass certificates in front of a silver minibus" width="1200" height="900" style="width:100%; height:auto; display:block; border:1px solid var(--steel-300);">
+        </picture>
+        <figcaption style="margin-top:10px; font-size:0.95rem; color:var(--ink-soft);">Scott and James from Argyle Community Trust passed their D1 minibus test in Plymouth, November 2026. Trained with Hughes Driver Training.</figcaption>
+      </figure>
+      <div class="about-body">
+        <div class="section-label">Minibus training</div>
+        <h2 id="minibus-heading">Use your own minibus and save money</h2>
+        <p>If your school, club, charity or business already has a minibus, we can train in it. That can save you the cost of hiring one, and you learn in the vehicle you'll actually drive.</p>
+        <p>It needs to be insured for the training, and meet DVSA's test rules if you're taking your test in it. Tell me what you have and I'll explain the options.</p>
+        <p><a class="btn btn-primary" href="d1-minibus-training.html">D1 minibus training</a></p>
+        <p>Need forklift or telehandler training too? <a href="forklift-training.html" style="color:var(--royal-600); font-weight:600;">Forklift</a> and <a href="telehandler-training.html" style="color:var(--royal-600); font-weight:600;">telehandler</a> courses run on your own machine at your site.</p>
+      </div>
+    </div>
+  </section>
 
   <section class="credentials" aria-label="Credentials">
     <div class="container credentials-grid">
@@ -240,6 +276,12 @@
         <p>From forklifts on your yard to lorries, buses and minibuses on the road, every course is planned around you and delivered by me. Prices are tailored to what you need, so <a href="contact.html" style="color:var(--royal-600); font-weight:600;">get in touch for a quote</a>.</p>
       </div>
       <div class="services-grid">
+        <a class="service-card" href="d1-minibus-training.html">
+          <span class="service-code">D1</span>
+          <h3>D1 minibus training</h3>
+          <p>For schools, charities and drivers. Train in your own minibus to save on hire. Free 2-minute licence check.</p>
+          <span class="service-link">D1 minibus training &rarr;</span>
+        </a>
         <a class="service-card" href="forklift-training.html">
           <span class="service-code">B1</span>
           <h3>Forklift training</h3>
@@ -263,12 +305,6 @@
           <h3>C1 for ambulance crews</h3>
           <p>For trainee paramedics and ambulance technicians who have a suitable C1 vehicle to train in, from provisional licence to test day.</p>
           <span class="service-link">C1 ambulance training &rarr;</span>
-        </a>
-        <a class="service-card" href="d1-minibus-training.html">
-          <span class="service-code">D1</span>
-          <h3>D1 minibus training</h3>
-          <p>For schools, charities and drivers. Take the free 2-minute licence check to see what you need.</p>
-          <span class="service-link">D1 minibus training &rarr;</span>
         </a>
         <a class="service-card" href="https://water.avdt.co.uk/">
           <span class="service-code">Water</span>
@@ -363,7 +399,7 @@
         </details>
         <details class="faq-item">
           <summary>Do I need to provide the vehicle or equipment?</summary>
-          <p>For forklift and telehandler training, yes: training runs on your own equipment at your own site. LGV and PCV training days use the driving school's vehicle. For C1, the vehicle needs to meet DVSA's test rules and be insured for a learner driver, so bring your own or one arranged through your employer or a driving school. I can't supply or hire vehicles. For D1, tell me what you have and I'll explain the options.</p>
+          <p>For forklift and telehandler training, yes: training runs on your own equipment at your own site. Training days for driving schools use the school's vehicle. For C1, the vehicle needs to meet DVSA's test rules and be insured for a learner driver, so bring your own or one arranged through your employer or a driving school. I can't supply or hire vehicles. For D1, using your own minibus can save you money, so tell me what you have and I'll explain the options.</p>
         </details>
         <details class="faq-item">
           <summary>How much does training cost?</summary>
