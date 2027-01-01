@@ -95,6 +95,10 @@
 .tcm-history figure { margin: 0 0 14px; }
 .tcm-history img { width: 100%; max-width: 520px; height: auto; border: 1px solid var(--steel-300); }
 .tcm-history figcaption { font-size: 0.85rem; color: var(--steel-500); margin-top: 6px; }
+.tcm-next { margin: 10px 0 0; font-size: 0.92rem; }
+.tcm-next ul { margin: 4px 0 0; padding-left: 1.1rem; }
+.tcm-next li { margin: 2px 0; }
+.tcm-next .note { display: block; font-size: 0.8rem; color: var(--steel-500); margin-top: 4px; }
 .tcm-sources { font-size: 0.85rem; color: var(--steel-500); }
 .tcm-foot { font-size: 0.85rem; color: var(--steel-500); max-width: none; }
 .leaflet-popup-content { font-family: var(--font-body); font-size: 0.92rem; margin: 12px 14px; }
@@ -266,11 +270,25 @@
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function hasHotFood(s) { return s.food.some(function (f) { return !/vending|picnic/i.test(f); }); }
-  function hasShower(s) { return /^yes|listed/i.test(s.showers || ''); }
+  function hasShower(s) { return /^(yes|listed)/i.test(s.showers || ''); }
   function miles(a, b, c, d) {
     var R = 3958.8, r = Math.PI / 180, dLat = (c - a) * r, dLon = (d - b) * r;
     var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a * r) * Math.cos(c * r) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
     return 2 * R * Math.asin(Math.sqrt(x));
+  }
+  function nextSites(s, n) {
+    return SITES.filter(function (o) { return o.id !== s.id && visible(o); })
+      .map(function (o) { return { s: o, d: miles(s.lat, s.lon, o.lat, o.lon) }; })
+      .sort(function (a, b) { return a.d - b.d; }).slice(0, n);
+  }
+  function roundMiles(d) { return d < 10 ? Math.max(1, Math.round(d)) : Math.round(d / 5) * 5; }
+  function nextHtml(s, n) {
+    var list = nextSites(s, n);
+    if (!list.length) return '';
+    return '<div class="tcm-next"><strong>Next charge points</strong><ul>' + list.map(function (x) {
+      return '<li><a href="#site-' + x.s.id + '" data-show="' + x.s.id + '">' + esc(x.s.name) + '</a>: about ' + roundMiles(x.d) + ' miles' +
+        (x.s.status === 'open' ? '' : ' (' + esc(STATUS[x.s.status]).toLowerCase() + ')') + '</li>';
+    }).join('') + '</ul><span class="note">As the crow flies, matching your filters. By road it is usually further.</span></div>';
   }
   function directions(s) {
     var q = s.postcode ? s.name + ', ' + s.postcode : s.lat + ',' + s.lon;
@@ -287,8 +305,10 @@
   SITES.forEach(function (s) {
     var icon = L.divIcon({ className: '', html: '<div class="tcm-pin ' + s.status + '"></div>', iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -10] });
     var m = L.marker([s.lat, s.lon], { icon: icon, title: s.name, alt: s.name });
-    m.bindPopup('<strong>' + esc(s.name) + '</strong><br>' + esc(s.road) + '<br>' + esc(STATUS[s.status]) + '<br>' + esc(s.charging) +
-      '<br><a href="#site-' + s.id + '">Facilities and details</a> · <a href="' + directions(s) + '" target="_blank" rel="noopener">Directions</a>');
+    m.bindPopup(function () {
+      return '<strong>' + esc(s.name) + '</strong><br>' + esc(s.road) + '<br>' + esc(STATUS[s.status]) + '<br>' + esc(s.charging) +
+        '<br><a href="#site-' + s.id + '">Facilities and details</a> · <a href="' + directions(s) + '" target="_blank" rel="noopener">Directions</a>' + nextHtml(s, 2);
+    });
     markers[s.id] = m;
   });
 
@@ -329,8 +349,9 @@
       '<h3>' + esc(s.name) + '</h3>' +
       '<p class="where">' + esc(s.road) + ' · ' + esc(s.place) + (s.postcode ? ' · ' + esc(s.postcode) : '') + '<br>' + esc(s.operator) + '</p>' +
       '<dl>' + rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + (r[2] ? r[1] : esc(r[1])) + '</dd></div>'; }).join('') + '</dl>' +
+      nextHtml(s, 3) +
       '<div class="links"><a href="' + directions(s) + '" target="_blank" rel="noopener">Directions</a><a href="#map" data-show="' + s.id + '">Show on map</a></div>' +
-      '<p class="src">Checked 1 Nov 2026 from: ' + s.sources.map(function (x) { return '<a href="' + x[1] + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>'; }).join(', ') + '</p>' +
+      '<p class="src">Sources: ' + s.sources.map(function (x) { return '<a href="' + x[1] + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>'; }).join(', ') + '</p>' +
       '</article>';
   }
 
@@ -345,7 +366,18 @@
 
   ['fOpen', 'fShared', 'fSoon', 'fPark', 'fFood', 'fVeg', 'fShower'].forEach(function (id) { $(id).addEventListener('change', render); });
 
+  function showSite(e) {
+    var a = e.target.closest('[data-show]');
+    if (!a) return;
+    var id = a.getAttribute('data-show');
+    if (a.closest('.tcm-next') && !a.closest('.leaflet-popup')) return; // list link: jump to card
+    e.preventDefault();
+    var m = markers[id];
+    if (m) { map.setView(m.getLatLng(), 11); m.openPopup(); }
+  }
+  $('map').addEventListener('click', showSite);
   $('list').addEventListener('click', function (e) {
+    if (e.target.closest('.tcm-next')) return;
     var a = e.target.closest('[data-show]');
     if (!a) return;
     var m = markers[a.getAttribute('data-show')];
